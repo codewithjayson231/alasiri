@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "articles": {
+      ".read": true,
+      ".write": false
+    },
+    "analytics": {
+      ".read": false,
+      "totalVisits": {
+        ".write": true
+      },
+      "dailyVisits": {
+        "$date": {
+          ".write": true
+        }
+      }
+    },
+    "comments": {
+      ".read": true,
+      "$articleId": {
+        ".write": true,
+        "$commentId": {
+          ".validate": "newData.hasChildren(['name', 'text', 'timestamp', 'date']) && newData.child('name').isString() && newData.child('name').val().length <= 50 && newData.child('text').isString() && newData.child('text').val().length <= 2000"
+        }
+      }
+    },
+    "likes": {
+      ".read": true,
+      "$articleId": {
+        ".write": true
+      }
+    },
+    "reactions": {
+      ".read": true,
+      "$articleId": {
+        "$reactionType": {
+          ".write": true,
+          ".validate": "$reactionType === 'clap' || $reactionType === 'fire' || $reactionType === 'idea' || $reactionType === 'heart'"
+        }
+      }
+    }
+  }
+}
